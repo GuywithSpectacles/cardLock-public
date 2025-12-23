@@ -1,0 +1,3 @@
+CREATE TYPE "public"."report_type" AS ENUM('build-custom-transaction', 'card-status', 'dealer-transaction', 'enhanced-transaction', 'external-reports', 'fixed-card-export', 'fuel-summary', 'fuel-tax', 'inclusive-canadian-fuel-tax', 'reject-transaction', 'transaction', 'volume-by-state-province');--> statement-breakpoint
+ALTER TABLE "scheduled_reports" ADD COLUMN "report_type" "report_type" DEFAULT 'build-custom-transaction' NOT NULL;--> statement-breakpoint
+ALTER TABLE "scheduled_reports" ADD COLUMN "view_format" varchar(20) DEFAULT 'Excel';

@@ -1,0 +1,6 @@
+{
+  "watch": ["src", "app.ts"],
+  "ext": "ts,js",
+  "ignore": ["node_modules", "dist", "logs"],
+  "exec": "node --import 'data:text/javascript,import { register } from \"node:module\"; import { pathToFileURL } from \"node:url\"; register(\"ts-node/esm\", pathToFileURL(\"./\"));' src/app.ts"
+}

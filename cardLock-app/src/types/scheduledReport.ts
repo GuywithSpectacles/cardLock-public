@@ -1,0 +1,32 @@
+export interface ScheduledReport {
+  id: string;
+  userId: string;
+  reportName: string;
+  scheduleEnabled: boolean;
+  frequency: string | null;
+  cronExpression: string;
+  timezone: string;
+  weeklyDays: string[] | null;
+  monthlyDay: number | null;
+  quarterlyStartMonth: number | null;
+  quarterlyStartDay: number | null;
+  yearlyMonth: number | null;
+  yearlyDay: number | null;
+  emailAddress: string | null;
+  filters: Record<string, any>;
+  columns: string[];
+  sortBy: string | null;
+  reportType: string;
+  viewFormat: string;
+  status: string;
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  lastSuccessAt: string | null;
+  lastErrorMessage: string | null;
+  runCount: number;
+  lastReportS3Key: string | null;
+  lastReportS3Url: string | null;
+  createdAt: string;
+  updatedAt: string;
+  businessName?: string | null;
+}

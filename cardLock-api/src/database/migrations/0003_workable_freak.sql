@@ -1,0 +1,1 @@
+ALTER TABLE "scheduled_reports" ADD COLUMN "sort_by" varchar(500);

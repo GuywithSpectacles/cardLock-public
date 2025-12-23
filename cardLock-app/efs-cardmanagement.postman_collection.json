@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "EFS CardManagementWS",
+    "_postman_id": "efs-cardmanagement-collection-001",
+    "description": "SOAP API collection for EFS LLC Card Management Web Services (Test URL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://com.tch.cards.service\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ser:login>\n      <user>{{username}}</user>\n      <password>{{password}}</password>\n    </ser:login>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var res = pm.response.text();",
+              "var m = res.match(/<clientId>([^<]+)<\\/clientId>/);",
+              "if (m) {",
+              "  pm.environment.set('clientId', m[1]);",
+              "  console.log('clientId saved:', m[1]);",
+              "} else {",
+              "  console.log('clientId not found');",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom Transaction Report (getMcTransExtLocV2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://com.tch.cards.service\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ser:getMcTransExtLocV2>\n      <clientId>{{clientId}}</clientId>\n      <begDate>{{begDate}}</begDate>\n      <endDate>{{endDate}}</endDate>\n    </ser:getMcTransExtLocV2>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+      }
+    },
+    {
+      "name": "Card Status Report - getCardSummariesV2",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://com.tch.cards.service\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ser:getCardSummariesV2>\n      <clientId>{{clientId}}</clientId>\n    </ser:getCardSummariesV2>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+      }
+    },
+    {
+      "name": "Card Status / Fixed Card Report - getCardv2",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://com.tch.cards.service\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ser:getCardv2>\n      <clientId>{{clientId}}</clientId>\n      <cardNumber>{{cardNumber}}</cardNumber>\n    </ser:getCardv2>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+      }
+    },
+    {
+      "name": "External Report - getGeoPriceLocations",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://com.tch.cards.service\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ser:getGeoPriceLocations>\n      <clientId>{{clientId}}</clientId>\n      <cardNumber>{{cardNumber}}</cardNumber>\n      <latitude>{{latitude}}</latitude>\n      <longitude>{{longitude}}</longitude>\n      <searchRange>{{searchRange}}</searchRange>\n    </ser:getGeoPriceLocations>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+      }
+    },
+    {
+      "name": "Reject Transaction Report - getTranRejects",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://com.tch.cards.service\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ser:getTranRejects>\n      <clientId>{{clientId}}</clientId>\n      <begDate>{{begDate}}</begDate>\n      <endDate>{{endDate}}</endDate>\n    </ser:getTranRejects>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://ws.partner.efsllc.com/axis2/services/CardManagementWS/"
+    },
+    { "key": "username", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "clientId", "value": "" },
+    { "key": "cardNumber", "value": "" },
+    { "key": "begDate", "value": "2025-08-01T00:00:00-06:00" },
+    { "key": "endDate", "value": "2025-08-07T23:59:59-06:00" },
+    { "key": "latitude", "value": "40.7608" },
+    { "key": "longitude", "value": "-111.8910" },
+    { "key": "searchRange", "value": "50" }
+  ]
+}
